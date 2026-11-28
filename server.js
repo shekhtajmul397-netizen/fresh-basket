@@ -51,6 +51,109 @@ app.post("/api/verify-payment", (req, res) => {
   res.json({ verified: true, message: "Payment verified successfully." });
 });
 
-app.listen(process.env.PORT || 3000, () => {
+// ==================================
+// FRESH BASKET MULTILINGUAL AI
+// ==================================
+
+const groceryProducts = [
+  { name: "Farm Fresh Apples", price: "₹160 / 1 kg" },
+  { name: "Sweet Bananas", price: "₹55 / 1 dozen" },
+  { name: "Juicy Oranges", price: "₹90 / 1 kg" },
+  { name: "Green Broccoli", price: "₹70 / 1 piece" },
+  { name: "Red Tomatoes", price: "₹35 / 1 kg" },
+  { name: "Crunchy Carrots", price: "₹45 / 1 kg" },
+  { name: "Fresh Milk", price: "₹32 / 500 ml" },
+  { name: "Farm Butter", price: "₹58 / 100 g" },
+  { name: "Basmati Rice", price: "₹120 / 1 kg" },
+  { name: "Wheat Flour", price: "₹48 / 1 kg" },
+  { name: "Cooking Oil", price: "₹145 / 1 litre" },
+  { name: "Oat Cookies", price: "₹65 / 1 pack" }
+];
+
+app.post("/api/assistant", async (req, res) => {
+  try {
+    const message = String(req.body.message || "").trim();
+
+    if (!message) {
+      return res.status(400).json({
+        error: "Please enter your question."
+      });
+    }
+
+    if (!process.env.OPENAI_API_KEY) {
+      return res.status(503).json({
+        error: "AI assistant is not configured yet."
+      });
+    }
+
+    const response = await fetch(
+      "https://api.openai.com/v1/responses",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`
+        },
+        body: JSON.stringify({
+          model: "gpt-5.5",
+
+          instructions: `
+You are Fresh Basket Grocery Store AI Assistant.
+
+Reply in the same language as the customer.
+Support Hindi, English and other languages you understand.
+
+Help customers with:
+1. Grocery products
+2. Product prices
+3. Home delivery
+4. Store pickup
+5. Razorpay payment
+6. Order related questions
+
+Available products:
+${JSON.stringify(groceryProducts)}
+
+Delivery fee: ₹30 (demo fee).
+Store pickup: Free.
+
+Razorpay payment is available only after the store owner
+configures the payment keys.
+
+IMPORTANT:
+Do not invent product prices or stock information.
+Live order tracking is not available yet.
+Never claim that an order is confirmed or tracked.
+Never ask for OTP, password or card details.
+          `,
+
+          input: message,
+          max_output_tokens: 400
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error("AI API error:", data.error);
+      return res.status(502).json({
+        error: "AI is temporarily unavailable."
+      });
+    }
+
+    res.json({
+      answer: data.output_text ||
+        "Sorry, please try again."
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      error: "Something went wrong."
+    });
+  }
+});app.listen(process.env.PORT || 3000, () => {
   console.log(`Fresh Basket is running on http://localhost:${process.env.PORT || 3000}`);
 });
