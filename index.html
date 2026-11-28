@@ -76,4 +76,43 @@
 </aside>
 <div class="toast" id="toast" role="status"></div>
 <script src="/app.js"></script>
+  <!-- FRESH BASKET AI HELP BUTTON -->
+
+<button id="aiHelpBtn" class="ai-help-btn">
+  ✦ AI Help
+</button>
+
+<div id="aiChatBox" class="ai-chat-box">
+
+  <div class="ai-header">
+    <div>
+      <h3>✦ Fresh Basket AI</h3>
+      <small>Ask us in any language</small>
+    </div>
+
+    <button id="aiCloseBtn">×</button>
+  </div>
+
+  <div id="aiMessages" class="ai-messages">
+    <div class="bot-message">
+      Hello! 👋 Welcome to Fresh Basket.
+      Ask me about groceries, prices, delivery,
+      payment or orders. You can use your language!
+    </div>
+  </div>
+
+  <form id="aiChatForm" class="ai-input-area">
+
+    <input
+      type="text"
+      id="aiMessageInput"
+      placeholder="Type your message..."
+      required
+    >
+
+    <button type="submit">Send</button>
+
+  </form>
+
+</div>
 </body></html>
