@@ -62,7 +62,13 @@
   <div class="cart-items" id="cartItems"><div class="empty-cart">🧺<h3>Your basket is waiting</h3><p>Add a few fresh favourites to get started.</p></div></div>
   <div class="cart-bottom">
     <div class="fulfilment"><h3>How would you like it?</h3><label><input type="radio" name="fulfilment" value="delivery" checked> Home delivery</label><label><input type="radio" name="fulfilment" value="pickup"> Store pickup</label></div>
-    <div class="address-fields" id="addressFields"><input id="customerName" placeholder="Your name"><input id="customerPhone" placeholder="Mobile number" inputmode="tel"><textarea id="customerAddress" placeholder="Delivery address"></textarea></div>
+    <div class="address-fields" id="addressFields"><input id="customerName" placeholder="Your name"><input id="customerPhone" placeholder="Mobile number" inputmode="tel"><textarea id="customerAddress" placeholder="Delivery address"></textarea><input
+  id="customerPincode"
+  type="text"
+  placeholder="6-digit PIN Code"
+  inputmode="numeric"
+  maxlength="6">
+</div>
     <div class="subtotal"><span>Subtotal</span><b id="subtotal">₹0</b></div><div class="subtotal muted"><span>Delivery</span><span id="deliveryFee">Calculated at checkout</span></div>
     <button class="btn primary checkout" id="checkout">Continue to payment <span>→</span></button>
     <small class="secure-note">🔒 Secure payment powered by Razorpay</small>
