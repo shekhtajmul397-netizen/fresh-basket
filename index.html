@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fresh Basket — fresh groceries delivered to your door or ready for store pickup.">
+<title>Fresh Basket | Fresh groceries, easy shopping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+<div class="announcement">🌿 Fresh picks, fair prices — welcome to Fresh Basket</div>
+<header class="header">
+  <a class="brand" href="#"><span class="brand-mark">✳</span><span>fresh<span class="brand-green">basket</span><small>GROCERIES MADE SIMPLE</small></span></a>
+  <nav><a href="#shop">Shop</a><a href="#benefits">Why Fresh Basket</a><a href="#footer">Contact</a></nav>
+  <button class="cart-button" id="openCart" aria-label="Open shopping cart">🛒 <span>Cart</span><b id="cartCount">0</b></button>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">GOOD FOOD. GOOD MOOD.</span>
+    <h1>Freshness at<br>your <em>doorstep.</em></h1>
+    <p>Everyday groceries, handpicked with care. Shop your favourites and get them delivered — or collect them from our store.</p>
+    <div class="hero-actions"><a class="btn primary" href="#shop">Shop groceries <span>→</span></a><span class="delivery-note">✓ Easy shopping · Secure checkout</span></div>
+    <div class="hero-stats"><div><b>100%</b><small>Carefully picked</small></div><div><b>Everyday</b><small>Essentials</small></div><div><b>Easy</b><small>Delivery & pickup</small></div></div>
+  </div>
+  <div class="hero-art">
+    <div class="sun"></div><div class="hero-label">FRESH<br><strong>EVERY DAY</strong></div>
+    <div class="produce-card"><div class="produce-emoji">🥑🍊🥦</div><div class="produce-emoji second">🍓🥕🍋</div><div class="basket-shape"></div></div>
+    <div class="floating-tag">✦ Fresh choices<br><small>for your happy home</small></div>
+  </div>
+</section>
+<section class="trust-strip"><span>✳ Fresh picks</span><span>♡ Quality essentials</span><span>⌂ Home delivery</span><span>▣ Store pickup</span></section>
+<section class="shop-section" id="shop">
+  <div class="section-heading"><div><span class="eyebrow">THE DAILY GOODNESS</span><h2>Shop by category</h2><p>All the essentials, all in one basket.</p></div><div class="search-wrap">⌕ <input id="search" placeholder="Search groceries..." aria-label="Search groceries"></div></div>
+  <div class="category-row" id="categories">
+    <button class="category active" data-category="All"><span>🛍️</span>All items</button>
+    <button class="category" data-category="Fruits"><span>🍎</span>Fruits</button>
+    <button class="category" data-category="Vegetables"><span>🥦</span>Vegetables</button>
+    <button class="category" data-category="Dairy"><span>🥛</span>Dairy</button>
+    <button class="category" data-category="Staples"><span>🌾</span>Staples</button>
+    <button class="category" data-category="Snacks"><span>🍪</span>Snacks</button>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+<section class="benefits" id="benefits">
+  <div><span class="eyebrow">A LITTLE MORE GOOD</span><h2>Grocery shopping,<br><em>made delightful.</em></h2></div>
+  <article><span>🌱</span><h3>Picked with care</h3><p>Thoughtful everyday choices for your kitchen.</p></article>
+  <article><span>🚚</span><h3>At your convenience</h3><p>Choose home delivery or convenient store pickup.</p></article>
+  <article><span>🔒</span><h3>Secure checkout</h3><p>Razorpay payment integration, once configured.</p></article>
+</section>
+<section class="newsletter"><div><span class="eyebrow">STAY IN THE FRESH LOOP</span><h2>Good things are<br>on the way.</h2></div><p>Fresh finds and store updates, all in one place.</p><a class="btn light" href="mailto:hello@freshbasket.example">Contact our store →</a></section>
+</main>
+<footer id="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>fresh<span class="brand-green">basket</span><small>GROCERIES MADE SIMPLE</small></span></a><p>Fresh choices for everyday living.</p><div class="footer-links"><a href="#shop">Shop</a><a href="mailto:hello@freshbasket.example">Email us</a><span>© <span id="year"></span> Fresh Basket</span></div></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head"><div><span class="eyebrow">YOUR SELECTION</span><h2>Your basket <span id="drawerCount">(0)</span></h2></div><button class="icon-button" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="empty-cart">🧺<h3>Your basket is waiting</h3><p>Add a few fresh favourites to get started.</p></div></div>
+  <div class="cart-bottom">
+    <div class="fulfilment"><h3>How would you like it?</h3><label><input type="radio" name="fulfilment" value="delivery" checked> Home delivery</label><label><input type="radio" name="fulfilment" value="pickup"> Store pickup</label></div>
+    <div class="address-fields" id="addressFields"><input id="customerName" placeholder="Your name"><input id="customerPhone" placeholder="Mobile number" inputmode="tel"><textarea id="customerAddress" placeholder="Delivery address"></textarea></div>
+    <div class="subtotal"><span>Subtotal</span><b id="subtotal">₹0</b></div><div class="subtotal muted"><span>Delivery</span><span id="deliveryFee">Calculated at checkout</span></div>
+    <button class="btn primary checkout" id="checkout">Continue to payment <span>→</span></button>
+    <small class="secure-note">🔒 Secure payment powered by Razorpay</small>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body></html>
